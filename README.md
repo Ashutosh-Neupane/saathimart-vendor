@@ -1,7 +1,7 @@
 # SaathiMart Vendor
 
 Sync layer between a vendor's ERPNext site and the SaathiMart hub. Installed
-alongside ERPNext on each vendor's own Frappe bench — the hub never talks to
+alongside ERPNext (Frappe and ERPNext v16) on each vendor's own bench — the hub never talks to
 ERPNext directly, only to this app's whitelisted API and outbox.
 
 ## Architecture
@@ -13,9 +13,9 @@ Vendor ERPNext site
 ├── Sync Outbox                    — transactional outbox of events to push
 ├── Vendor Order                   — orders received from the hub
 │
-├── hooks/stock.py   — Purchase Receipt / Sales Invoice / Stock Entry
+├── event_handlers/stock.py   — Purchase Receipt / Sales Invoice / Stock Entry
 │                       → enqueue stock.receipt / stock.deduct / stock.adjustment
-├── hooks/orders.py   — Sales Order / Delivery Note
+├── event_handlers/orders.py  — Sales Order / Delivery Note
 │                       → enqueue order.confirmed / order.dispatched
 ├── api/receive.py    — hub pushes order.new / order.cancel / order.reassign here
 ├── api/mapping.py    — barcode lookup, CSV bulk import, re-sync unmapped items
